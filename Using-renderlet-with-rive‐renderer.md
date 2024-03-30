@@ -1,5 +1,5 @@
 # renderlet + rive-renderer
-Easily add 2D vector capabilities to any 3D Ccanvas by integrating renderlet's portable GPU infrastructure and compiler with rive-renderer's vector engine.
+Easily add 2D vector capabilities to any 3D canvas by integrating renderlet's portable GPU infrastructure and compiler with rive-renderer's vector engine.
 
 ## What is renderlet?
 renderlet is a framework that makes it easy to build interactive applications. Developers can use renderlet to embed high-performance 3D graphics inside any application and deploy them on desktop, mobile, and web.

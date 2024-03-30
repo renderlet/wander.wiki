@@ -1,10 +1,13 @@
+# renderlet + rive-renderer
+Easily Add 2D Vector capabilities to any 3D Canvas
+
 ## What is renderlet?
 renderlet is a framework that makes it easy to build interactive applications. Developers can use renderlet to embed high-performance 3D graphics inside any application and deploy them on desktop, mobile, and web.
 
-renderlet works by compiling graphics code to embeddable WebAssembly modules, enabling it to run in any cross-platform application by using our wander SDK (this repo). 
+renderlet works by compiling graphics code to embeddable WebAssembly modules, enabling it to run in any cross-platform application by using our [wander SDK (this repo)](https://github.com/renderlet/wander). 
 
 ## What is rive-renderer?
-rive-renderer is a GPU-based renderer for 2D vector graphics. This is similar to tools like Skia (the rendering engine behind Google Chrome), but takes advantage of more modern GPU architectures. Using tools including compute shaders and pixel local storage, rive-renderer can provide high-performance hardware-accelerated 2D graphics with an SVG-like interface.
+[rive-renderer](https://github.com/rive-app/rive-renderer) is a GPU-based renderer for 2D vector graphics. This is similar to tools like Skia (the rendering engine behind Google Chrome), but takes advantage of more modern GPU architectures. Using tools including compute shaders and pixel local storage, rive-renderer can provide high-performance hardware-accelerated 2D graphics with an SVG-like interface.
 
 rive-renderer is now the default rendering backend for Rive, a popular 2D graphics design tool. During GDC last week, the Rive team open-sourced rive-renderer, which made quite the splash on Hacker News: https://news.ycombinator.com/item?id=39766893 
 
@@ -19,6 +22,7 @@ This opens up all sorts of new use-cases, like vector-based texture generation, 
 Can this be done? Absolutely! It works now on wander V1 even without support for custom shaders, and with wander V2 the integration will be even cleaner.
 
 Let’s start from the [example path_fiddle provided in rive-renderer’s repo](https://github.com/rive-app/rive-renderer/blob/main/path_fiddle/path_fiddle.cpp):
+
 
 ### Current State
 V1 of wander can render any data produced by renderlet using a shader attached by the host application. This is because of an architectural challenge: although wander exposes GPU functions through a cross-platform API for vertex/index buffers, textures, and some pipeline state, building cross platform shaders programmatically is very complex.
@@ -62,4 +66,4 @@ We’ve built an entire procedural 2D texturing system that can interface with w
 
 We’re just getting started making the tools to build the next wave of interactive applications. We’re very excited to see how open-source technologies like the rive-renderer can bring cutting-edge graphics technologies to more apps. 
 
-Come join us! Try out the rive-renderer integration example [here in wander] (contributions welcome!), and reach out if you’re interested in learning more about renderlet’s tools.
+Come join us! Try out the rive-renderer integration example [here in wander](https://github.com/renderlet/wander/releases) (contributions welcome!), and reach out if you’re interested in learning more about renderlet’s tools.

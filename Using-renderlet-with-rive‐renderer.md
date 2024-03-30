@@ -65,9 +65,11 @@ Finally, let’s give it some animated vectors to render. HLet's to draw an elli
 ![geometry](https://github.com/renderlet/wander/blob/main/docs/wiki/yaml-geometry.png)
 
 Here's the final result in our example app:
+
 ![animated](https://github.com/renderlet/wander/blob/main/docs/wiki/vector-static.gif)
 
 We’ve built an entire procedural 2D texturing system that can interface with wander’s 3D system by utilizing rive-renderer’s 2D vector support out of the box. Instead of having to write lots of platform specific code, we can express design intent with high-level expressions, and in integrate with our app in only a few lines of code:
+
 ![render-tree](https://github.com/renderlet/wander/blob/main/docs/wiki/render-tree.png)
 
 # What’s next?

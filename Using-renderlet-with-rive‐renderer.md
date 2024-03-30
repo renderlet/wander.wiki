@@ -1,5 +1,5 @@
 # renderlet + rive-renderer
-Easily Add 2D Vector capabilities to any 3D Canvas
+Easily Add 2D Vector capabilities to any 3D Canvas by integrating renderlet's portable GPU infrastructure and compiler with rive-renderer's vector engine.
 
 ## What is renderlet?
 renderlet is a framework that makes it easy to build interactive applications. Developers can use renderlet to embed high-performance 3D graphics inside any application and deploy them on desktop, mobile, and web.
@@ -22,7 +22,7 @@ This opens up all sorts of new use-cases, like vector-based texture generation, 
 Can this be done? Absolutely! It works now on wander V1 even without support for custom shaders, and with wander V2 the integration will be even cleaner.
 
 Let’s start from the [example path_fiddle provided in rive-renderer’s repo](https://github.com/rive-app/rive-renderer/blob/main/path_fiddle/path_fiddle.cpp):
-
+![example](https://github.com/renderlet/wander/blob/dad99e85a4be687c4fc0c786a28d78362d770d8a/docs/wiki/example.png)
 
 ### Current State
 V1 of wander can render any data produced by renderlet using a shader attached by the host application. This is because of an architectural challenge: although wander exposes GPU functions through a cross-platform API for vertex/index buffers, textures, and some pipeline state, building cross platform shaders programmatically is very complex.
@@ -30,6 +30,7 @@ V1 of wander can render any data produced by renderlet using a shader attached b
 In wander, we expose the GPU to WebAssembly by communicating over a lightweight binary wire format between the wasm guest and the host. This enables wander to efficiently upload data to the GPU irrespective of the graphics API.
 
 We evaluated adding a new backend to rive-renderer to write to this wire format, however, it still requires generating compute shaders at runtime. Therefore, we opted to run rive-runtime as a part of wander itself outside of Wasm, giving rive-renderer direct access to its existing GPU backends. The Wasm guest then writes the actual rive-renderer commands to the wire format, instead of the raw GPU commands produced by rive-renderer’s backends:
+![parse](https://github.com/renderlet/wander/blob/dad99e85a4be687c4fc0c786a28d78362d770d8a/docs/wiki/parse.png)
 
 ### Future State
 In V2, the entire rive-runtime can become a WebAssembly module, making it even easier to distribute.
@@ -46,19 +47,23 @@ What does this integration look like? After adding support to our compiler to ta
 We’ll implement this quickly using the Windows DX11 example, as wander doesn’t fully support Metal yet, and rive-renderer requires OpenGL 4.6 which MacOS doesn’t support.
 
 Here’s a quick demo of the rive-renderer example app being used to generate a texture on the GPU that we then apply to the roof of the 3D building in our example:
-
+![static](https://github.com/renderlet/wander/blob/main/docs/wiki/vector-animated.gif)
 
 Now let’s make this interesting :) With renderlet, we provide a high-level graphics specification out of the box, including procedural geometry functions. Let’s start by parameterizing the texture to take in width, height, and time from the app (with some sane defaults):
 
+![attr](https://github.com/renderlet/wander/blob/main/docs/wiki/yaml-attr.png)
 
 Next let’s split the texture by the x and y dimension, so the vector only renders in the top left quadrant:
 
+![height](https://github.com/renderlet/wander/blob/main/docs/wiki/yaml-height.png)
+![width](https://github.com/renderlet/wander/blob/main/docs/wiki/yaml-width.png)
 
 Finally, let’s give it some animated vectors to render. Here we’re going to draw an ellipse where we modulate the width at a rate of cos(time / 2), and  height at (time / 4). We’ll draw it twice, once as a line, and once as a fill:
 
+![geometry](https://github.com/renderlet/wander/blob/main/docs/wiki/yaml-geometry.png)
 
 Now let’s see the final result in our example app:
-
+![animated](https://github.com/renderlet/wander/blob/main/docs/wiki/vector-static.gif)
 
 We’ve built an entire procedural 2D texturing system that can interface with wander’s 3D system by utilizing rive-renderer’s GPU out of the box. Instead of having to write lots of platform specific code, we can express design intent with high-level expressions, and in integrate with our app in only a few lines of code:
 

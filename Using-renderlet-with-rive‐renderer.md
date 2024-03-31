@@ -10,7 +10,7 @@ However, the tools we use to author 2D and 3D graphics content hasn't kept pace 
 
 Artists have tools to make data: textures, vectors, 3D models, for example. But building the application to use the data hasn't really changed since the 1990s: programmers write code against low-level APIs to use GPUs to render the data. This has only gotten worse with the web: different GPU APIs like WebGL and WebGPU, and different browser APIs and JavaScript libraries lead to an explosion of code paths. Artists and developers constantly go back and forth across different tools and workflows to ultimately produce rendering pipelines that aren't portable across platforms or reusable across applications.
 
-We're building renderlet to solve this problem. Graphics data and code can be developed together in the same environment, packaged together into a WebAssembly module called a `renderlet`, and can be rendered onto any canvas. With WebAssembly, we compile graphics code to a portable bytecode format that allows it to safely run on any processor architecture. 
+We're building `renderlet` to solve this problem. Graphics data and code can be developed together in the same environment, packaged together into a WebAssembly module called a `renderlet`, and can be rendered onto any canvas. With WebAssembly, we compile graphics code to a portable bytecode format that allows it to safely run on any processor architecture. 
 
 Our WebAssembly Renderer, `wander`, currently exposes cross-platform 3D graphics APIs, and we have experimentally integrated `rive-renderer` to add GPU-accelerated 2D vector graphics support, giving developers the power of something like Adobe Flash inside any 3D application:
 

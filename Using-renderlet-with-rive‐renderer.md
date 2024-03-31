@@ -18,30 +18,30 @@ Our WebAssembly Renderer, `wander`, currently exposes cross-platform 3D graphics
 Read on to learn more about how we did this!
 
 ## What is rive-renderer?
-[rive-renderer](https://github.com/rive-app/rive-renderer) is a GPU-based renderer for 2D vector graphics. This is similar to tools like Skia (the rendering engine behind Google Chrome), but takes advantage of more modern GPU architectures. Using tools including compute shaders and pixel local storage, rive-renderer can provide high-performance hardware-accelerated 2D graphics with an SVG-like interface.
+[rive-renderer](https://github.com/rive-app/rive-renderer) is a GPU-based renderer for 2D vector graphics. This is similar to tools like Skia (the rendering engine behind Google Chrome), but takes advantage of more modern GPU architectures. Using tools including compute shaders and pixel local storage, `rive-renderer` can provide high-performance hardware-accelerated 2D graphics with an SVG-like interface.
 
-rive-renderer is now the default rendering backend for Rive, a popular 2D graphics design tool. During GDC last week, the Rive team open-sourced rive-renderer, which made quite the splash on Hacker News: https://news.ycombinator.com/item?id=39766893 
+`rive-renderer` is now the default rendering engine for Rive, a popular 2D graphics design tool. During GDC last week, the Rive team open-sourced `rive-renderer`, which made quite the splash on Hacker News: https://news.ycombinator.com/item?id=39766893 
 
 # Integration
 As-is, `wander` does not provide any 2D vector capabilities, however, technology enabling rasterization of 2D vectors is built on top of 3D graphics hardware APIs.
 
-Can we use something like `rive-renderer` with `wander` to add 2D vector capabilities out of the box? Integrating this kind of native code by-hand with an existing rendering system is challenging, but we can let wander take care of the integration and expose the APIs through a higher level of abstraction.
+Can we use something like `rive-renderer` with `wander` to add 2D vector capabilities out of the box? Integrating this kind of native code by-hand with an existing rendering system is challenging, but we can let `wander` take care of the integration and expose the APIs through a higher level of abstraction.
 
 This opens up new use-cases, like vector-based texture generation, 2D overlays for a UI, or even colors and gradients for 2D surfaces.
 
 ## How we did it
 Can this be done? Absolutely! It works now on `wander` v1 even without support for custom shaders, and with `wander` v2 the integration will be even cleaner.
 
-Let’s start from the [example path_fiddle provided in rive-renderer’s repo](https://github.com/rive-app/rive-renderer/blob/main/path_fiddle/path_fiddle.cpp):
+Let’s start from the [example path_fiddle provided in `rive-renderer`’s repo](https://github.com/rive-app/rive-renderer/blob/main/path_fiddle/path_fiddle.cpp):
 
 ![example](https://github.com/renderlet/wander/blob/dad99e85a4be687c4fc0c786a28d78362d770d8a/docs/wiki/example.png)
 
 ### Current State
-v1 of `wander` can render any data produced by `renderlet` using a shader attached by the host application. This is because of an architectural challenge: although wander exposes GPU functions through a cross-platform API for vertex/index buffers, textures, and some pipeline state, building cross platform shaders programmatically is very complex.
+v1 of `wander` can render any data produced by `renderlet` using a shader attached by the host application. This is because of an architectural challenge: although `wander` exposes GPU functions through a cross-platform API for vertex/index buffers, textures, and some pipeline state, building cross platform shaders programmatically is very complex.
 
-In wander, we expose the GPU to WebAssembly by communicating over a lightweight binary wire format between the Wasm guest and the host. This enables `wander` to efficiently upload data to the GPU irrespective of the graphics API.
+The GPU is exposed to WebAssembly by communicating over a lightweight binary wire format between the Wasm guest and the host. This enables `wander` to efficiently upload data to the GPU irrespective of the graphics API.
 
-We evaluated adding a new backend to `rive-renderer` to write to this wire format, however, it still requires generating compute shaders at runtime. Therefore, we opted to run `rive-runtime` as a part of wander itself outside of Wasm, giving `rive-renderer` direct access to its existing GPU backends. The Wasm guest then writes the actual `rive-renderer` commands to the wire format, instead of the raw GPU commands produced by the backends:
+We evaluated adding a new backend to `rive-renderer` to write to this wire format, however, it still requires generating compute shaders at runtime. Therefore, we opted to run `rive-runtime` as a part of `wander` itself outside of Wasm, giving `rive-renderer` direct access to its existing GPU backends. The Wasm guest then writes the actual `rive-renderer` commands to the wire format, instead of the raw GPU commands produced by the backends:
 
 ```c++
 BinaryOutStream ms;
@@ -70,7 +70,7 @@ for (const auto& command : m_command_list)
 ### Future State
 In v2, the entire `rive-runtime` can become a `renderlet`, making it even easier to distribute.
 
-v2 of wander exposes WebGPU directly to WebAssembly using `wasi-gfx`, solving the shader problem. This makes two approaches possible, each leading to a cleaner architecture:
+v2 of `wander` exposes WebGPU directly to WebAssembly using `wasi-gfx`, solving the shader problem. This makes two approaches possible, each leading to a cleaner architecture:
 1. Adding a `wander` platform backend as described above, so the entire `rive-runtime` library and all dependencies are compiled to WebAssembly, and the platform backend lightly wraps the WebGPU APIs.
 2. Using the existing browser-based Wasm/WebGPU build of `rive-renderer` directly, and link `renderlet` modules to it via Emscripten. This may require polyfills through WASI for browser functions, and possibly replacing some interface code with the browser to let `rive-renderer` run as more of a plugin.
 

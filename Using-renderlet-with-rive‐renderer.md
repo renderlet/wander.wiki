@@ -2,7 +2,7 @@
 
 **Bringing high-performance graphics to an application near you!**
 
-Interactive content continues to change how we engage with technology. While early video games were written in languages like C and used fixed-function graphics cards on desktop computers and consoles, the internet made interactive content available to practically everyone.
+Interactive content continues to change how we engage with technology. While early video games were written in languages like C and used fixed-function graphics cards on desktop computers and consoles, the internet made rich interactive content available to practically everyone.
 
 Tools like Adobe Flash made this kind of content accessible across the web, and the introduction of smartphones put interactive applications into practically everybody's pocket. Now, our rapidly increasing consumption of social media and the coming wave of AI-generated graphics and content will continue to raise the bar for the technology to render graphics.
 

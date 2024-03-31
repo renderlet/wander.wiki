@@ -10,7 +10,7 @@ However, the tools we use to author 2D and 3D graphics content hasn't kept pace 
 
 We're building renderlet to solve this problem. Graphics data and code can be developed together in the same environment, packaged together into a WebAssembly module called a `renderlet`, and can be rendered onto any canvas. With WebAssembly, we compile graphics code to a portable bytecode format that allows it to safely run on any processor architecture. 
 
-Our WebAssembly Renderer, `wander`, currently exposes cross-platform 3D graphics APIs, and we have experimentally integrated `rive-renderer` to add GPU-accelerated 2D vector graphics support:
+Our WebAssembly Renderer, `wander`, currently exposes cross-platform 3D graphics APIs, and we have experimentally integrated `rive-renderer` to add GPU-accelerated 2D vector graphics support, giving developers the power of something like Adobe Flash inside any 3D application:
 
 
 Read on to learn more about how we did this!

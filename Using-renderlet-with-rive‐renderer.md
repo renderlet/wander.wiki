@@ -31,7 +31,30 @@ V1 of wander can render any data produced by renderlet using a shader attached b
 In wander, we expose the GPU to WebAssembly by communicating over a lightweight binary wire format between the wasm guest and the host. This enables wander to efficiently upload data to the GPU irrespective of the graphics API.
 
 We evaluated adding a new backend to rive-renderer to write to this wire format, however, it still requires generating compute shaders at runtime. Therefore, we opted to run rive-runtime as a part of wander itself outside of Wasm, giving rive-renderer direct access to its existing GPU backends. The Wasm guest then writes the actual rive-renderer commands to the wire format, instead of the raw GPU commands produced by rive-renderer’s backends:
-![parse](https://github.com/renderlet/wander/blob/dad99e85a4be687c4fc0c786a28d78362d770d8a/docs/wiki/parse.png)
+
+```c++
+BinaryOutStream ms;
+
+for (const auto& command : m_command_list)
+{
+    ms << std::get<0>(command);
+
+    ms << std::get<1>(command).size();
+
+    for (const auto& path : std::get<1>(command))
+    {
+        ms << std::get<0>(path);
+
+        ms << std::get<1>(path).size();
+
+        for (const auto& point : std::get<1>(path))
+        {
+            ms.Write(&point.x, sizeof(float));
+            ms.Write(&point.y, sizeof(float));
+        }
+    }
+}
+```
 
 ### Future State
 In V2, the entire rive-runtime can become a WebAssembly module, making it even easier to distribute.
@@ -53,16 +76,87 @@ Here’s a quick demo of the same vectors in rive-renderer's `path-fiddle` examp
 
 Now let’s make this dynamic. With renderlet, we provide a high-level graphics specification out of the box, including procedural geometry functions. Let’s start by parameterizing the texture to take in width, height, and time from the app (with some sane defaults):
 
-![attr](https://github.com/renderlet/wander/blob/main/docs/wiki/yaml-attr.png)
+```yaml
+attr: 
+  - 
+    name: "height"
+    value: "1024.0"
+  - 
+    name: "width"
+    value: "768.0"
+  - 
+    name: "time"
+    value: "0.0"
+```
 
 Next let’s split the texture by the x and y dimension, so the vector only renders in the top left quadrant:
 
-![height](https://github.com/renderlet/wander/blob/main/docs/wiki/yaml-height.png)
-![width](https://github.com/renderlet/wander/blob/main/docs/wiki/yaml-width.png)
+```yaml
+rule: 
+  - 
+    name: "Start"
+    op:
+      -
+        size: 
+          x: 
+            value: "width"
+            type: "absolute"
+          y: 
+            value: "height"
+            type: "absolute"
+      -
+        split: 
+          axis: "x"
+          sizes: 
+            - 
+              value: "0.5"
+              name: "Width"
+              type: "absolute"
+            - 
+              value: "0.5"
+              name: "null"
+              type: "absolute"
+rule: 
+  - 
+    name: "Width"
+    op:
+      -
+        split: 
+          axis: "y"
+          sizes: 
+            - 
+              value: "0.5"
+              name: "Geometry"
+              type: "absolute"
+            - 
+              value: "0.5"
+              name: "null"
+              type: "absolute"
+```
 
-Finally, let’s give it some animated vectors to render. HLet's to draw an ellipse where we modulate the width at a rate of cos(time / 2), and  height at (time / 4). We’ll draw it twice, once as a line, and once as a fill:
+Finally, let’s give it some animated vectors to render. We'll draw an ellipse where we modulate the width at a rate of cos(time / 2), and  height at (time / 4). We’ll draw it twice, once as a line, and once as a fill:
 
-![geometry](https://github.com/renderlet/wander/blob/main/docs/wiki/yaml-geometry.png)
+```yaml
+rule: 
+  - 
+    name: "Geometry"
+    op:
+      -
+        ellipse: 
+          width: "scope.x * cos(time / 2.0)"
+          height: "scope.y * cos(time / 4.0)"
+      -
+        paint:
+          style: "fill"
+          color: "0xFFFFFFFF"
+      -
+        paint:
+          style: "stroke"
+          color: "0x8000FFFF"
+          thickness: "70.0"
+          join: "miter"
+          cap: "butt"
+```
 
 Here's the final result in our example app:
 
@@ -70,7 +164,23 @@ Here's the final result in our example app:
 
 We’ve built an entire procedural 2D texturing system that can interface with wander’s 3D system by utilizing rive-renderer’s 2D vector support out of the box. Instead of having to write lots of platform specific code, we can express design intent with high-level expressions, and in integrate with our app in only a few lines of code:
 
-![render-tree](https://github.com/renderlet/wander/blob/main/docs/wiki/render-tree.png)
+```c++
+auto now = std::chrono::system_clock::now();
+auto f_secs = std::chrono::duration_cast<std::chrono::duration<float>>(now - then);
+runtime->PushParam(renderlet_id_vector, static_cast<float>(bitmap.width));
+runtime->PushParam(renderlet_id_vector, static_cast<float>(bitmap.height));
+runtime->PushParam(renderlet_id_vector, f_secs.count());
+tree_id_vector = runtime->Render(renderlet_id_vector, tree_id_vector);
+auto tree_vector = runtime->GetRenderTree(tree_id_vector);
+
+for (auto i = 0; i < tree->Length(); ++i)
+{
+	auto node = tree->NodeAt(i);
+	// Set procedural texture
+	tree_vector->NodeAt(0)->RenderVector(runtime, 0, bitmap.width, bitmap.height);		
+	node->RenderFixedStride(runtime, stride);
+}
+```
 
 # What’s next?
 

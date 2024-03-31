@@ -1,10 +1,19 @@
 # renderlet + rive-renderer
-Easily add 2D vector capabilities to any 3D canvas by integrating renderlet's portable GPU infrastructure and compiler with rive-renderer's vector engine.
 
-## What is renderlet?
-renderlet is a framework that makes it easy to build interactive applications. Developers can use renderlet to embed high-performance 3D graphics inside any application and deploy them on desktop, mobile, and web.
+**Bringing high-performance graphics to an application near you!**
 
-renderlet works by compiling graphics code to embeddable WebAssembly modules, enabling it to run in any cross-platform application by using our [wander SDK (this repo)](https://github.com/renderlet/wander). 
+Interactive content continues to change how we engage with technology. While early video games were written in languages like C and used fixed-function video hardware on desktop computers and consoles, the internet made interactive content accessible to practically everyone.
+
+Tools like Adobe Flash made this kind of content accessible across the web, and the introduction of smartphones put interactive applications into practically everybody's pocket. Now, our rapidly increasing consumption of social media and the coming wave of AI-generated graphics and content will continue to raise the bar for the technology to render graphics.
+
+However, the tools we use to author 2D and 3D graphics content hasn't kept pace with these technological developments. Fundamentally, interactive graphics consist of two pieces: data and code. Artists have tools to make data: textures, vectors, 3D models, for example. But building the application to use the data hasn't really changed since the 1990s: programmers write code against low-level APIs to use GPUs to render the data. This has only gotten worse with the web: different GPU APIs like WebGL and WebGPU, and differert browser APIs and JavaScript libraries lead to an explosion of code paths. Artists and developers constantly go back and forth across different tools and workflows to ultimately produce rendering pipelines that aren't portable across platforms or reusable across applications.
+
+We're building renderlet to solve this problem. Graphics data and code can be developed together in the same environment, packaged together into a WebAssembly module called a `renderlet`, and can be rendered onto any canvas. With WebAssembly, we compile graphics code to a portable bytecode format that allows it to safely run on any processor architecture. 
+
+Our WebAssembly Renderer, `wander`, currently exposes cross-platform 3D graphics APIs, and we have experimentally integrated `rive-renderer` to add GPU-accelerated 2D vector graphics support:
+
+
+Read on to learn more about how we did this!
 
 ## What is rive-renderer?
 [rive-renderer](https://github.com/rive-app/rive-renderer) is a GPU-based renderer for 2D vector graphics. This is similar to tools like Skia (the rendering engine behind Google Chrome), but takes advantage of more modern GPU architectures. Using tools including compute shaders and pixel local storage, rive-renderer can provide high-performance hardware-accelerated 2D graphics with an SVG-like interface.
@@ -184,6 +193,10 @@ for (auto i = 0; i < tree->Length(); ++i)
 
 # What’s next?
 
-We’re just getting started making the tools to build the next wave of interactive applications. We’re very excited to see how open-source technologies like the rive-renderer can bring cutting-edge graphics technologies to more apps. 
+WebGL and MacOS support for `rive-renderer` integration are coming soon, as are more features like color gradients.
 
-Come join us! Try out the rive-renderer integration example [here in wander](https://github.com/renderlet/wander/releases) (contributions welcome!), and reach out if you’re interested in learning more about renderlet’s tools.
+Try out the DirectX11 rive-renderer integration example [here in wander](https://github.com/renderlet/wander/releases) (contributions welcome!)
+
+The `renderlet` compiler is currently in closed preview - please contact us for more information.
+
+We’re just getting started making the tools to build the next wave of interactive applications. We’re very excited to see how open-source technologies like the rive-renderer can bring cutting-edge graphics technologies to more apps. 

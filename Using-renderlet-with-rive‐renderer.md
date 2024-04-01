@@ -14,6 +14,9 @@ We're building `renderlet` to solve this problem. Graphics data and code can be 
 
 Our WebAssembly Renderer, `wander`, currently exposes cross-platform 3D graphics APIs, and we have experimentally integrated `rive-renderer` to add GPU-accelerated 2D vector graphics support, giving developers the power of something like Adobe Flash inside any 3D application:
 
+[![renderlet + rive-renderer integration](https://github.com/renderlet/wander/assets/4350531/f30eceb8-524c-4c19-889c-006340cf5457)](
+https://player.vimeo.com/video/929416955?h=478c8eb1d4 "renderlet + rive-renderer integration")
+
 
 Read on to learn more about how we did this!
 

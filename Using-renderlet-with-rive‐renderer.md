@@ -93,10 +93,10 @@ Now let’s make this dynamic. With `renderlet`, we provide a high-level graphic
 ```yaml
 attr: 
   - 
-    name: "height"
+    name: "width"
     value: "1024.0"
   - 
-    name: "width"
+    name: "height"
     value: "768.0"
   - 
     name: "time"

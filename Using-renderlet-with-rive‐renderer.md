@@ -1,18 +1,19 @@
 # renderlet + rive-renderer
 
-**Bringing high-performance graphics to an application near you!**
+## 2D + 3D Graphics
+We've been building `renderlet` for the last 6 months, using WebAssembly to make graphics programming easier. However, there was a big problem - we only supported 3D graphics, not 2D vector graphics - until now.
+
+## Bringing high-performance graphics to an application near you!
 
 Interactive content continues to change how we engage with technology. While early video games were written in languages like C and used fixed-function graphics cards on desktop computers and consoles, the internet made rich interactive content available to everyone.
 
 Adobe Flash made this kind of content accessible across the web, and the introduction of smartphones put interactive applications into practically everybody's pocket. Now, social media and the coming wave of AI-generated graphics and content will continue to raise the bar for the technology to render graphics.
 
-The tools we use to build programs with 2D and 3D graphics haven't kept pace with these technological developments. Interactive graphics consist of two pieces: data and code. Artists have tools to make data: textures, vectors, 3D models, for example. But building the application to use the data hasn't really changed since the 1990s: programmers write code against low-level APIs to use GPUs to render the data. 
-
-This has only gotten worse with the web: different GPU APIs like WebGL and WebGPU, and different browser APIs and JavaScript libraries lead to an explosion of code paths. Artists and developers constantly go back and forth across different tools and workflows to ultimately produce rendering pipelines that aren't portable across platforms or reusable across applications.
+Software with interactive 2D & 3D graphics have two pieces: data and code. Artists have tools to make data: textures, vectors, 3D models, for example. But building the software to use the data hasn't really changed since the 1990s: programmers write code against low-level APIs to use GPUs to render the data. Artists and developers repeatedly go back and forth across different tools and workflows to ultimately write logic that isn't portable across platforms or reusable across applications.
 
 We're building `renderlet` to solve this problem. Graphics data and code can be developed together in the same environment, packaged together into a WebAssembly module called a `renderlet`, and rendered onto any canvas. With WebAssembly, we compile graphics code to a portable bytecode format that allows it to safely run on any processor architecture. 
 
-Our WebAssembly Renderer, `wander`, currently exposes cross-platform 3D graphics APIs, and we have experimentally integrated `rive-renderer` to add GPU-accelerated 2D vector graphics support, giving developers the power of something like Adobe Flash inside any 3D application:
+Our WebAssembly Renderer, `wander`, exposes cross-platform 3D graphics APIs, and we have experimentally integrated `rive-renderer` to add GPU-accelerated 2D vector graphics support, giving developers the power of something like Adobe Flash inside any 3D application:
 
 [![renderlet + rive-renderer integration](https://github.com/renderlet/wander/assets/4350531/f30eceb8-524c-4c19-889c-006340cf5457)](
 https://player.vimeo.com/video/929416955?h=478c8eb1d4 "renderlet + rive-renderer integration")

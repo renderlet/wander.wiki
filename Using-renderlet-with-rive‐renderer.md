@@ -4,9 +4,9 @@
 
 Interactive content continues to change how we engage with technology. While early video games were written in languages like C and used fixed-function graphics cards on desktop computers and consoles, the internet made rich interactive content available to everyone.
 
-Tools like Adobe Flash made this kind of content accessible across the web, and the introduction of smartphones put interactive applications into practically everybody's pocket. Now, social media and the coming wave of AI-generated graphics and content will continue to raise the bar for the technology to render graphics.
+Adobe Flash made this kind of content accessible across the web, and the introduction of smartphones put interactive applications into practically everybody's pocket. Now, social media and the coming wave of AI-generated graphics and content will continue to raise the bar for the technology to render graphics.
 
-The tools we use to author 2D and 3D graphics content hasn't kept pace with these technological developments. Fundamentally, interactive graphics consist of two pieces: data and code. Artists have tools to make data: textures, vectors, 3D models, for example. But building the application to use the data hasn't really changed since the 1990s: programmers write code against low-level APIs to use GPUs to render the data. 
+The tools we use to build programs with 2D and 3D graphics haven't kept pace with these technological developments. Interactive graphics consist of two pieces: data and code. Artists have tools to make data: textures, vectors, 3D models, for example. But building the application to use the data hasn't really changed since the 1990s: programmers write code against low-level APIs to use GPUs to render the data. 
 
 This has only gotten worse with the web: different GPU APIs like WebGL and WebGPU, and different browser APIs and JavaScript libraries lead to an explosion of code paths. Artists and developers constantly go back and forth across different tools and workflows to ultimately produce rendering pipelines that aren't portable across platforms or reusable across applications.
 

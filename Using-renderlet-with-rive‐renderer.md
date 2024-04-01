@@ -11,7 +11,7 @@ Adobe Flash made this kind of content accessible across the web, and the introdu
 
 Software with interactive 2D & 3D graphics have two pieces: data and code. Artists have tools to make data: textures, vectors, 3D models, for example. But building the software to use the data hasn't really changed since the 1990s: programmers write code against low-level APIs to use GPUs to render the data. Artists and developers repeatedly go back and forth across different tools and workflows to ultimately write logic that isn't portable across platforms or reusable across applications.
 
-We're building `renderlet` to solve this problem. Graphics data and code can be developed together in the same environment, packaged together into a WebAssembly module called a `renderlet`, and rendered onto any canvas. With WebAssembly, we compile graphics code to a portable bytecode format that allows it to safely run on any processor architecture. 
+We're building `renderlet` to solve this problem. Graphics data and code can be developed together in the same environment, packaged together into a WebAssembly module called a `renderlet`, and rendered onto any canvas. With WebAssembly, we compile graphics code to  portable bytecode that allows it to safely run on any processor and GPU. 
 
 Our WebAssembly Renderer, `wander`, exposes cross-platform 3D graphics APIs, and we have experimentally integrated `rive-renderer` to add GPU-accelerated 2D vector graphics support, giving developers the power of something like Adobe Flash inside any 3D application:
 
@@ -23,7 +23,7 @@ Read on to learn more about how we did this!
 ## What is rive-renderer?
 [rive-renderer](https://github.com/rive-app/rive-renderer) is a GPU-based renderer for 2D vector graphics. This is similar to tools like Skia (the rendering engine behind Google Chrome), but takes advantage of more modern GPU architectures. Using tools including compute shaders and pixel local storage, `rive-renderer` can provide high-performance hardware-accelerated 2D graphics with an SVG-like interface.
 
-`rive-renderer` is now the default rendering engine for Rive, a popular 2D graphics design tool. During GDC last week, the Rive team open-sourced `rive-renderer`, which made quite the splash on Hacker News: https://news.ycombinator.com/item?id=39766893 
+`rive-renderer` is now the default rendering engine for Rive, a popular 2D graphics design tool. During GDC last week, the Rive team [open-sourced `rive-renderer`](https://news.ycombinator.com/item?id=39766893). 
 
 # Integration
 As-is, `wander` does not provide any 2D vector capabilities, however, technology enabling rasterization of 2D vectors is built on top of 3D graphics hardware APIs.
